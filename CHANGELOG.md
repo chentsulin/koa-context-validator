@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.0 / 2026-12-31
+
+- [breaking] Need `node >= 22` now
+- [new] Export `validator` by name. In an ES module of Node.js, `import validator from 'koa-context-validator'` gives an object and not the function, so use `import { validator } from 'koa-context-validator'` there. The default export stays
+- [fix] Fix `Cannot redefine property` when `query`, `headers`, or `params` without a router, is validated more than once in a request
+- [fix] Let later middleware replace a validated value. Before this version two matching routes failed with `Cannot set property params` when the first one validates `params`
+
 ## 1.0.0 / 2021-08-24
 
 - [new] Add TypeScript support

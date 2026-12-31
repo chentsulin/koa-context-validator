@@ -5,7 +5,7 @@ import bodyParser from 'koa-bodyparser';
 import mount from 'koa-mount';
 import compose from 'koa-compose';
 
-import validator, { Joi } from '..';
+import defaultExport, { Joi, validator } from '..';
 
 const setup = <StateT = Koa.DefaultState, ContextT = Koa.DefaultContext>(
   middleware: Koa.Middleware<StateT, ContextT>[],
@@ -384,5 +384,73 @@ describe('@koa/router', () => {
         '"username" length must be less than or equal to 4 characters long',
       );
     });
+  });
+});
+
+it('should have the same function as named and default export', () => {
+  expect(defaultExport).toBe(validator);
+});
+
+describe('more than one validator', () => {
+  const schema = Joi.object().keys({ id: Joi.number().required() }).unknown();
+
+  it.each(['query', 'headers', 'body'] as const)(
+    'should validate %s twice',
+    async (key) => {
+      let value;
+
+      const app = setup([
+        bodyParser(),
+        validator({ [key]: schema }),
+        validator({ [key]: schema }),
+        (ctx) => {
+          value = ctx.request[key];
+        },
+      ]);
+
+      await request(app.callback())
+        .post('/')
+        .query({ id: '1' })
+        .set('id', '1')
+        .send({ id: '1' });
+
+      expect(value).toHaveProperty('id', 1);
+    },
+  );
+
+  it('should let a later middleware replace the validated body', async () => {
+    let body;
+
+    const app = setup([
+      bodyParser(),
+      validator({ body: schema }),
+      async (ctx, next) => {
+        ctx.request.body = { id: 2 };
+        await next();
+      },
+      (ctx) => {
+        body = ctx.request.body;
+      },
+    ]);
+
+    await request(app.callback()).post('/').send({ id: '1' });
+
+    expect(body).toEqual({ id: 2 });
+  });
+
+  it('should work when two routes match', async () => {
+    let params;
+
+    const router = new Router();
+    router.get('/api/:id', validator({ params: schema }), (_, next) => next());
+    router.get('/api/:id', validator({ params: schema }), (ctx) => {
+      params = ctx.params;
+    });
+
+    const app = setup([router.middleware()]);
+
+    await request(app.callback()).get('/api/1');
+
+    expect(params).toEqual({ id: 1 });
   });
 });

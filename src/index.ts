@@ -60,9 +60,9 @@ const validator =
       );
 
       Object.defineProperty(source, key, {
-        get() {
-          return validatedValue;
-        },
+        value: validatedValue,
+        configurable: true,
+        writable: true,
       });
     });
 
@@ -71,6 +71,6 @@ const validator =
     return next();
   };
 
-export { Joi };
+export { Joi, validator };
 
 export default validator;

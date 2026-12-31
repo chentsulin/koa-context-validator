@@ -12,13 +12,15 @@
 $ npm install koa-context-validator joi
 ```
 
+Version 2 requires Node.js 22 or later.
+
 ## Usage
 
 ### `query` Validation
 
 ```js
 import Koa from 'koa';
-import validator, { Joi } from 'koa-context-validator';
+import { Joi, validator } from 'koa-context-validator';
 
 const app = new Koa();
 
@@ -36,7 +38,7 @@ app.use(
 ```js
 import Koa from 'koa';
 import bodyParser from 'koa-bodyparser';
-import validator, { Joi } from 'koa-context-validator';
+import { Joi, validator } from 'koa-context-validator';
 
 const app = new Koa();
 
@@ -55,7 +57,7 @@ app.use(
 
 ```js
 import Koa from 'koa';
-import validator, { Joi } from 'koa-context-validator';
+import { Joi, validator } from 'koa-context-validator';
 
 const app = new Koa();
 
@@ -75,7 +77,7 @@ app.use(
 ```js
 import Koa from 'koa';
 import compose from 'koa-compose';
-import validator, { Joi } from 'koa-context-validator';
+import { Joi, validator } from 'koa-context-validator';
 
 const app = new Koa();
 
@@ -98,7 +100,7 @@ app.use(
 ```js
 import Koa from 'koa';
 import mount from 'koa-mount';
-import validator, { Joi } from 'koa-context-validator';
+import { Joi, validator } from 'koa-context-validator';
 
 const app = new Koa();
 
@@ -119,7 +121,7 @@ app.use(
 ```js
 import Koa from 'koa';
 import Router from '@koa/router';
-import validator, { Joi } from 'koa-context-validator';
+import { Joi, validator } from 'koa-context-validator';
 
 const router = new Router();
 router.get(
@@ -142,7 +144,7 @@ app.use(router.middleware());
 
 ```js
 import Koa from 'koa';
-import validator, { Joi } from 'koa-context-validator';
+import { Joi, validator } from 'koa-context-validator';
 
 app.use(
   validator(
@@ -166,7 +168,7 @@ app.use(
 
 ```js
 import Koa from 'koa';
-import validator, { Joi } from 'koa-context-validator';
+import { Joi, validator } from 'koa-context-validator';
 
 const lookup = async (username) => {
   const user = await db.get('user', username);
@@ -188,7 +190,7 @@ app.use(
 
 ```js
 import Koa from 'koa';
-import validator, { Joi } from 'koa-context-validator';
+import { Joi, validator } from 'koa-context-validator';
 
 app.use(
   validator({
@@ -207,7 +209,7 @@ Use `convert.back` from `koa-convert`.
 ```js
 import koa from 'koa'; // koa 1.x
 import convert from 'koa-convert';
-import validator, { Joi } from 'koa-context-validator';
+import { Joi, validator } from 'koa-context-validator';
 
 const app = koa();
 
