@@ -373,7 +373,6 @@ describe('@koa/router', () => {
             error = err;
           }
         },
-        // @ts-expect-error https://github.com/DefinitelyTyped/DefinitelyTyped/pull/55250
         router.middleware(),
       ]);
 
