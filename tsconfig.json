@@ -4,6 +4,6 @@
     "target": "es2023",
     "declaration": true,
     "skipLibCheck": true,
-    "types": ["node", "jest", "koa-bodyparser"]
+    "types": ["node", "koa-bodyparser"]
   }
 }
