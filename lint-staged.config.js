@@ -1,5 +1,4 @@
 module.exports = {
-  '*package.json': ['prettier-package-json --write'],
-  '*.(js|ts)': ['refined-typescript fix', 'eslint', 'prettier --write'],
-  '*.(md|json|yml)': ['prettier --write'],
+  '*.(js|ts)': ['refined-typescript fix', 'eslint', 'oxfmt'],
+  '*.(md|json|yml)': ['oxfmt --no-error-on-unmatched-pattern'],
 };
