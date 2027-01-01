@@ -1,7 +1,7 @@
 {
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
-  // `refined-typescript` and ESLint write these files again, so formatting them does not last.
-  "ignorePatterns": ["*.refined.*", "eslint-suppressions.json"],
+  // `refined-typescript` and oxlint write these files again, so formatting them does not last.
+  "ignorePatterns": ["*.refined.*", "oxlint-suppressions.json"],
   "printWidth": 80,
   "singleQuote": true
 }
