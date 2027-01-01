@@ -1,7 +1,0 @@
-{
-  "src/index.ts": {
-    "@typescript-eslint/no-unsafe-assignment": {
-      "count": 1
-    }
-  }
-}

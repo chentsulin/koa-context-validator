@@ -48,7 +48,7 @@ const validator =
           value = Reflect.get(ctx.request, key);
         }
 
-        const validatedValue = await targetSchema.validateAsync(
+        const validatedValue: unknown = await targetSchema.validateAsync(
           value,
           validateOptions,
         );
