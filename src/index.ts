@@ -36,18 +36,8 @@ const validator =
       async ([key, targetSchema]) => {
         if (!targetSchema) return;
 
-        let source:
-          | Koa.ParameterizedContext<StateT, ValidatorContext<ContextT>>
-          | Koa.Request;
-        let value: unknown;
-        if (key === 'params') {
-          source = ctx;
-          value = ctx.params;
-        } else {
-          source = ctx.request;
-          value = Reflect.get(ctx.request, key);
-        }
-
+        const source = key === 'params' ? ctx : ctx.request;
+        const value: unknown = Reflect.get(source, key);
         const validatedValue: unknown = await targetSchema.validateAsync(
           value,
           validateOptions,
