@@ -8,10 +8,6 @@ type InputSchema = {
   params?: Joi.ObjectSchema;
 };
 
-function isKeyOnContext(key: keyof InputSchema): key is 'params' {
-  return key === 'params';
-}
-
 type ValidatorContext<ContextT = Koa.DefaultContext> = ContextT & {
   /**
    * url params
@@ -36,35 +32,34 @@ const validator =
       },
     };
 
-    const keys = Object.keys(schema) as (keyof typeof schema)[];
-    const promises = keys.map(async (key) => {
-      const targetSchema = schema[key];
+    const promises = Object.entries<Joi.ObjectSchema | undefined>(schema).map(
+      async ([key, targetSchema]) => {
+        if (!targetSchema) return;
 
-      if (!targetSchema) return;
+        let source:
+          | Koa.ParameterizedContext<StateT, ValidatorContext<ContextT>>
+          | Koa.Request;
+        let value: unknown;
+        if (key === 'params') {
+          source = ctx;
+          value = ctx.params;
+        } else {
+          source = ctx.request;
+          value = Reflect.get(ctx.request, key);
+        }
 
-      let source:
-        | Koa.ParameterizedContext<StateT, ValidatorContext<ContextT>>
-        | Koa.Request;
-      let value;
-      if (isKeyOnContext(key)) {
-        source = ctx;
-        value = ctx[key];
-      } else {
-        source = ctx.request;
-        value = ctx.request[key];
-      }
+        const validatedValue = await targetSchema.validateAsync(
+          value,
+          validateOptions,
+        );
 
-      const validatedValue = await targetSchema.validateAsync(
-        value,
-        validateOptions,
-      );
-
-      Object.defineProperty(source, key, {
-        value: validatedValue,
-        configurable: true,
-        writable: true,
-      });
-    });
+        Object.defineProperty(source, key, {
+          value: validatedValue,
+          configurable: true,
+          writable: true,
+        });
+      },
+    );
 
     await Promise.all(promises);
 

@@ -2,12 +2,6 @@
   "src/index.ts": {
     "@typescript-eslint/no-unsafe-assignment": {
       "count": 1
-    },
-    "@typescript-eslint/no-unsafe-type-assertion": {
-      "count": 1
-    },
-    "max-statements": {
-      "count": 1
     }
   }
 }
