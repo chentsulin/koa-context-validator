@@ -476,7 +476,7 @@ it.each([
   ['query', 'headers'],
   ['headers', 'query'],
 ] as const)(
-  'should report the first invalid key of the schema, %s before %s',
+  'should report the first invalid key when no validation is asynchronous, %s before %s',
   async (first, second) => {
     let error;
 
