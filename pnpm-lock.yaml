@@ -282,8 +282,8 @@ importers:
         specifier: ^2.8.0
         version: 2.8.0
       refined-typescript:
-        specifier: ^0.26.0
-        version: 0.26.0
+        specifier: ^0.26.1
+        version: 0.26.1
       rimraf:
         specifier: ^6.1.7
         version: 6.1.7
@@ -1277,8 +1277,8 @@ packages:
     resolution: {integrity: sha512-SEeaJLb3qBNF/OaXnaR1NmmBbFYk1zC0ZH/52fATcRPLFg/p791YrcyFFy44Bo9sLaGuSuLp5Q6axbb/O+v/RA==}
     engines: {node: ^14.18.0 || >=16.0.0}
 
-  '@refined-typescript/presets@0.26.0':
-    resolution: {integrity: sha512-tobXn7gGEqg4PvNm2/squvZBHIgbG3MtOwgduSnrNje7pkm5Zn5tK4+vfavfhMyx6SRvJbVEyjpM1fM4Woc7xg==}
+  '@refined-typescript/presets@0.26.1':
+    resolution: {integrity: sha512-K/qlVzgLy5F322zUfqafgv2+i/rqXA4gjvOeAT8pHheQk6hrgh0lJwWJhNx8q5YGEaYuxvWoNdKKElyMHvFscQ==}
     engines: {node: '>=22.12'}
 
   '@sinclair/typebox@0.34.52':
@@ -2956,8 +2956,8 @@ packages:
   react-is@19.3.1:
     resolution: {integrity: sha512-RRieF6IyxQBkcK6pP8xOHprLTPW6QjRkbGdImtqNme+/hYVwCZkLQLdlZGOhUqXwkS9IEynaGvPJtv6XB/cz0Q==}
 
-  refined-typescript@0.26.0:
-    resolution: {integrity: sha512-yDiZtUtaaXJUu+vyg/vPOkC7VSpDp2s3QisXz8aTr2HwBoSPnWxzlpE3a888VtuzaC02XrCbqFzP/ihs7RKovQ==}
+  refined-typescript@0.26.1:
+    resolution: {integrity: sha512-/qBPHUCPQQZdFrw5mtxf59mg5LpBkrV4JgD2flsm29jf/XLb2gEcw7qrXGPbDamrfxFLcB2fV+9E462CkXKUEA==}
     engines: {node: '>=22.12'}
     hasBin: true
 
@@ -4561,7 +4561,7 @@ snapshots:
 
   '@pkgr/core@0.3.6': {}
 
-  '@refined-typescript/presets@0.26.0':
+  '@refined-typescript/presets@0.26.1':
     dependencies:
       jsonc-parser: 3.3.1
 
@@ -6427,10 +6427,10 @@ snapshots:
 
   react-is@19.3.1: {}
 
-  refined-typescript@0.26.0:
+  refined-typescript@0.26.1:
     dependencies:
       '@commander-js/extra-typings': 15.1.0(commander@15.1.0)
-      '@refined-typescript/presets': 0.26.0
+      '@refined-typescript/presets': 0.26.1
       commander: 15.1.0
       yaml: 2.9.1
 
