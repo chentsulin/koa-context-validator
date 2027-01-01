@@ -12,9 +12,9 @@ const setup = <StateT = Koa.DefaultState, ContextT = Koa.DefaultContext>(
 ) => {
   const app = new Koa<StateT, ContextT>();
 
-  middleware.forEach((mw) => {
+  for (const mw of middleware) {
     app.use(mw);
-  });
+  }
 
   return app;
 };

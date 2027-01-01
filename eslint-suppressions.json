@@ -2,9 +2,6 @@
   "src/__tests__/index.spec.ts": {
     "import-x/no-named-as-default": {
       "count": 1
-    },
-    "unicorn/no-for-each": {
-      "count": 1
     }
   },
   "src/index.ts": {
