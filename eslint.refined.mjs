@@ -2,8 +2,8 @@ import { fileURLToPath } from 'node:url';
 
 import { includeIgnoreFile } from 'eslint/config';
 import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript';
+import eslintPlugin from '@vitest/eslint-plugin';
 import eslintPluginImportX from 'eslint-plugin-import-x';
-import eslintPluginJest from 'eslint-plugin-jest';
 import eslintPluginN from 'eslint-plugin-n';
 import eslintPluginPromise from 'eslint-plugin-promise';
 import eslintPluginUnicorn from 'eslint-plugin-unicorn';
@@ -883,289 +883,6 @@ const refined = {
     // Off because it reports files that could be parsed as either a script or a module, and
     // `moduleDetection: force` already treats every file as a module.
     "import-x/unambiguous": "off",
-
-    // Off because `it` and `test` are the same function. Which one to use is only a matter of
-    // style.
-    "jest/consistent-test-it": "off",
-
-    // A test without an assertion passes as long as nothing throws, so it does not say whether the
-    // result is right. A function of your own counts when its name starts with `expect` or
-    // `assert`, and so does `.expect(200)` of supertest.
-    "jest/expect-expect": [
-      "error",
-      {
-        "assertFunctionNames": [
-          "expect",
-          "expect*",
-          "assert",
-          "assert*",
-          "**.expect",
-          "**.expect*",
-          "**.assert*"
-        ]
-      }
-    ],
-
-    // Off because how many checks a test needs depends on what it tests, not on a fixed number.
-    "jest/max-expects": "off",
-
-    // Off because how deep the groups go depends on what is tested, not on a fixed number.
-    "jest/max-nested-describe": "off",
-
-    // `toBeCalled` and `toThrowError` are second names of `toHaveBeenCalled` and `toThrow`. Jest
-    // 30 has removed them.
-    "jest/no-alias-methods": "error",
-
-    // Off because it also reports a comment with `it (` or `test (` in a sentence.
-    "jest/no-commented-out-tests": "off",
-
-    // An `expect` in an `if` or a `catch` may never run, and the test passes without having
-    // checked anything.
-    "jest/no-conditional-expect": "error",
-
-    // Off because it also reports a condition in a mock or in a component that the test renders.
-    // no-conditional-expect reports the one that hides a check.
-    "jest/no-conditional-in-test": "off",
-
-    // Off because it also reports `jest.setTimeout(60_000)` below a `jest.mock(...)` at the top of
-    // the file, where it works.
-    "jest/no-confusing-set-timeout": "off",
-
-    // Off because the types of Jest no longer have these functions, so TypeScript already reports
-    // them.
-    "jest/no-deprecated-functions": "off",
-
-    // A skipped test looks like a passing one in most reports, and nobody comes back to it. Fix
-    // the test, or delete it when what it checks is gone.
-    "jest/no-disabled-tests": "error",
-
-    // When an `expect` fails before `done` is called, the test waits until it times out. An async
-    // test fails at once and says why.
-    "jest/no-done-callback": "error",
-
-    // With two `beforeEach` in one `describe`, a reader finds the first and misses that the second
-    // changes the setup again.
-    "jest/no-duplicate-hooks": "error",
-
-    // In Jest, `toEqual` does not look at the class of an error, so a `TypeError` equals an
-    // `Error` with the same message. Check the class with `toBeInstanceOf`, or use `toThrow`.
-    "jest/no-error-equal": "error",
-
-    // When another file imports something from a test file, the tests in it run there again. Move
-    // what both need to a file of its own.
-    "jest/no-export": "error",
-
-    // With one `it.only` left behind, the other tests in the file no longer run, and the run still
-    // passes.
-    "jest/no-focused-tests": "error",
-
-    // Off because `beforeEach` and `afterEach` are the ordinary way to set up and clean up.
-    "jest/no-hooks": "off",
-
-    // When two tests in one `describe` have the same title, a failure does not say which of them
-    // it was. It is often a copy whose title was never changed.
-    "jest/no-identical-title": "error",
-
-    // An inline snapshot with `${}` in it cannot be updated: the test runner writes the text over
-    // it.
-    "jest/no-interpolation-in-snapshots": "error",
-
-    // Jest no longer has `fail`, `spyOn` and `jasmine`, but its types still do. The test then
-    // fails with "fail is not defined" and not with your message.
-    "jest/no-jasmine-globals": "error",
-
-    // Off because how long a snapshot may be depends on what it shows, not on a fixed number of
-    // lines.
-    "jest/no-large-snapshots": "off",
-
-    // A mock imported from `__mocks__` by its path is another copy than the one the code under
-    // test gets, so what you set on it has no effect.
-    "jest/no-mocks-import": "error",
-
-    // Off because it does nothing without a list of methods.
-    "jest/no-restricted-jest-methods": "off",
-
-    // Off because it does nothing without a list of matchers.
-    "jest/no-restricted-matchers": "off",
-
-    // Off because it reports an `expect` in a class method that a test calls, such as
-    // `page.expectTitle()`, and no option allows that. `additionalTestBlockFunctions` only covers
-    // functions that are listed by name, such as `afterEach`.
-    "jest/no-standalone-expect": "off",
-
-    // `fit` and `xit` are easy to miss when you read a test file. `it.only` and `it.skip` say what
-    // they do.
-    "jest/no-test-prefixes": "error",
-
-    // Off because it also reports a promise that a test returns, as in `return
-    // request(app).get('/')`. The test runner waits for it, so nothing is wrong there.
-    "jest/no-test-return-statement": "off",
-
-    // Off because a test also checks what the types only promise, such as that a function does not
-    // return `undefined`.
-    "jest/no-unnecessary-assertion": "off",
-
-    // `await expect(async () => { await save(); }).rejects` wraps a promise in a function for
-    // nothing. Give `expect` the promise itself. The rule does not see `expect(async () => { ...
-    // }).not.toThrow()`, which always passes, because an async function never throws.
-    "jest/no-unneeded-async-expect-function": "error",
-
-    // Off because with the type of the module, the mock must have everything the module exports,
-    // also what the test never uses.
-    "jest/no-untyped-mock-factory": "off",
-
-    // Off because it only sets empty lines, which is what a formatter is for.
-    "jest/padding-around-after-all-blocks": "off",
-
-    // Off because it only sets empty lines, which is what a formatter is for.
-    "jest/padding-around-after-each-blocks": "off",
-
-    // Off because it only sets empty lines, which is what a formatter is for.
-    "jest/padding-around-all": "off",
-
-    // Off because it only sets empty lines, which is what a formatter is for.
-    "jest/padding-around-before-all-blocks": "off",
-
-    // Off because it only sets empty lines, which is what a formatter is for.
-    "jest/padding-around-before-each-blocks": "off",
-
-    // Off because it only sets empty lines, which is what a formatter is for.
-    "jest/padding-around-describe-blocks": "off",
-
-    // Off because it only sets empty lines, which is what a formatter is for.
-    "jest/padding-around-expect-groups": "off",
-
-    // Off because it only sets empty lines, which is what a formatter is for.
-    "jest/padding-around-test-blocks": "off",
-
-    // Off because often it only matters that a function was called, such as a callback without
-    // arguments.
-    "jest/prefer-called-with": "off",
-
-    // Off because it does not read types. `toBeGreaterThan` only takes numbers, so for `expect(end
-    // > start).toBe(true)` with two dates or strings, its fix makes the test fail.
-    "jest/prefer-comparison-matcher": "off",
-
-    // Off because a `for` loop around a test runs the same tests and keeps the types of the
-    // values.
-    "jest/prefer-each": "off",
-
-    // Off because a test may clean up after its last check.
-    "jest/prefer-ending-with-an-expect": "off",
-
-    // When `expect(status === 'paid').toBe(true)` fails, it says "expected false to be true".
-    // `expect(status).toBe('paid')` says what the status was.
-    "jest/prefer-equality-matcher": "error",
-
-    // Off because it asks for `expect.assertions(2)` in every test, a number to change with every
-    // check. no-conditional-expect and valid-expect report the checks that may not run.
-    "jest/prefer-expect-assertions": "off",
-
-    // Off because `expect(await load()).toBe(1)` and `await expect(load()).resolves.toBe(1)` check
-    // the same.
-    "jest/prefer-expect-resolves": "off",
-
-    // Off because the test runner decides when a hook runs, not its place in the file.
-    "jest/prefer-hooks-in-order": "off",
-
-    // Off because an `afterAll` that cleans up reads well at the end, and runs at the same time
-    // wherever it is.
-    "jest/prefer-hooks-on-top": "off",
-
-    // Off because the globals of Jest are always there, and `@types/jest` has their types.
-    "jest/prefer-importing-jest-globals": "off",
-
-    // `sendMail as jest.Mock` drops the types of the function, so a mock can return anything.
-    // `jest.mocked(sendMail)` keeps them.
-    "jest/prefer-jest-mocked": "error",
-
-    // Off because a title that starts with a capital letter reads just as well, and often starts
-    // with a name such as `GET`.
-    "jest/prefer-lowercase-title": "off",
-
-    // Off because `mockResolvedValue(createId())` runs `createId` once, and `mockImplementation(()
-    // => Promise.resolve(createId()))` runs it for every call.
-    "jest/prefer-mock-promise-shorthand": "off",
-
-    // Off because `mockReturnValue(createUser())` gives the same object for every call, and
-    // `mockImplementation(() => createUser())` a new one each time.
-    "jest/prefer-mock-return-shorthand": "off",
-
-    // Off because a failure shows the line of the snapshot, so a name for each is only needed when
-    // you read the snapshot file by itself.
-    "jest/prefer-snapshot-hint": "off",
-
-    // Off because `spyOn` throws when the property is not there yet, such as `URL.createObjectURL`
-    // in jsdom, where assigning a mock is right.
-    "jest/prefer-spy-on": "off",
-
-    // Off because `toEqual` leaves out properties that are `undefined`, and most tests do not care
-    // about these. Use `toStrictEqual` where they matter.
-    "jest/prefer-strict-equal": "off",
-
-    // Off because for a string or a number, `toEqual` and `toBe` check the same, and a failure
-    // says the same.
-    "jest/prefer-to-be": "off",
-
-    // When `expect(roles.includes('admin')).toBe(true)` fails, it says "expected false to be
-    // true". `expect(roles).toContain('admin')` shows the list.
-    "jest/prefer-to-contain": "error",
-
-    // Off because `toHaveBeenCalledTimes(0)` and `not.toHaveBeenCalled()` check the same.
-    "jest/prefer-to-have-been-called": "off",
-
-    // When `expect(send.mock.calls).toHaveLength(2)` fails, it talks about an array.
-    // `expect(send).toHaveBeenCalledTimes(2)` says how often the function was called.
-    "jest/prefer-to-have-been-called-times": "error",
-
-    // When `expect(users.length).toBe(2)` fails, it only shows two numbers.
-    // `expect(users).toHaveLength(2)` also shows what is in the list.
-    "jest/prefer-to-have-length": "error",
-
-    // Off because expect-expect and no-disabled-tests already report an empty test.
-    "jest/prefer-todo": "off",
-
-    // Off because it reports every call outside a hook, such as one that creates the app that all
-    // the tests share.
-    "jest/require-hook": "off",
-
-    // Off because often a test only asks whether bad input is refused, as in `expect(() =>
-    // parse('')).toThrow()`. A message then only ties the test to its words.
-    "jest/require-to-throw-message": "off",
-
-    // Off because a small test file does not need a `describe` around its tests.
-    "jest/require-top-level-describe": "off",
-
-    // Off because it checks nothing when the plugin cannot find
-    // `@typescript-eslint/eslint-plugin`, and says nothing about it.
-    // `@typescript-eslint/unbound-method` is off in test files instead.
-    "jest/unbound-method": "off",
-
-    // Jest does not take an async `describe`, and a parameter there is never filled in.
-    "jest/valid-describe-callback": "error",
-
-    // `expect(isPaid(order))` without a matcher checks nothing, and a `rejects` or `resolves` that
-    // is not awaited fails after the test has passed. A second argument makes Jest throw.
-    "jest/valid-expect": "error",
-
-    // An `expect` in a `.then` or `.catch` that is neither awaited nor returned runs after the
-    // test has passed, or never.
-    "jest/valid-expect-in-promise": "error",
-
-    // To `toEqual` any two promises are the same, so `expect(load('a')).toEqual(load('b'))` always
-    // passes. Wait for the value with `await expect(load('a')).resolves`.
-    "jest/valid-expect-with-promise": "error",
-
-    // Off because it looks for the module in its own way and does not find one behind an alias.
-    // Jest already stops at a module that does not exist.
-    "jest/valid-mock-module-path": "off",
-
-    // An empty title leaves a failure without a name. A title does not have to be a string
-    // literal: it may come from a variable, and `describe` takes a function or a class.
-    "jest/valid-title": [
-      "error",
-      { "ignoreTypeOfDescribeName": true, "ignoreTypeOfTestName": true }
-    ],
 
     // `a = a ?? b` writes the target twice, and the two copies can drift apart when one is renamed
     // or when the target is a long member chain. `a ??= b` writes it once.
@@ -3421,6 +3138,327 @@ const refined = {
     // must write it. This rule backs up no-var for any `var` that gets past it.
     "vars-on-top": "error",
 
+    // Off because it does nothing without options, and `each` and `for` only differ in how they
+    // pass an array.
+    "vitest/consistent-each-for": "off",
+
+    // Off because Vitest finds both `cart.test.ts` and `cart.spec.ts`. The project decides which
+    // one to use.
+    "vitest/consistent-test-filename": "off",
+
+    // Off because `it` and `test` are the same function. Which one to use is only a matter of
+    // style.
+    "vitest/consistent-test-it": "off",
+
+    // Off because `vi` and `vitest` are the same object. Which one to use is only a matter of
+    // style.
+    "vitest/consistent-vitest-vi": "off",
+
+    // A test without an assertion passes as long as nothing throws, so it does not say whether the
+    // result is right. A function of your own counts when its name starts with `expect` or
+    // `assert`, and so does `.expect(200)` of supertest.
+    "vitest/expect-expect": [
+      "error",
+      {
+        "assertFunctionNames": [
+          "expect",
+          "expect*",
+          "assert",
+          "assert*",
+          "**.expect",
+          "**.expect*",
+          "**.assert*"
+        ]
+      }
+    ],
+
+    // Vitest moves `vi.mock` to the top of the file, so inside a function or a test it still runs
+    // before everything else, whatever stands around it.
+    "vitest/hoisted-apis-on-top": "error",
+
+    // Off because how many checks a test needs depends on what it tests, not on a fixed number.
+    "vitest/max-expects": "off",
+
+    // Off because how deep the groups go depends on what is tested, not on a fixed number.
+    "vitest/max-nested-describe": "off",
+
+    // `toBeCalled` and `toThrowError` are second names of `toHaveBeenCalled` and `toThrow`. Vitest
+    // has deprecated them, and the fix writes the first name.
+    "vitest/no-alias-methods": "error",
+
+    // Off because it also reports a comment with `it (` or `test (` in a sentence.
+    "vitest/no-commented-out-tests": "off",
+
+    // An `expect` in an `if` or a `catch` may never run, and the test passes without having
+    // checked anything.
+    "vitest/no-conditional-expect": "error",
+
+    // Off because it also reports a check that narrows a type, as in `if (user === undefined) {
+    // throw new Error('No user'); }`. no-conditional-expect reports the condition that hides a
+    // check.
+    "vitest/no-conditional-in-test": "off",
+
+    // Off because a test that only makes sense for one platform or one database is often written
+    // in an `if`.
+    "vitest/no-conditional-tests": "off",
+
+    // A skipped test looks like a passing one in most reports, and nobody comes back to it. Fix
+    // the test, or delete it when what it checks is gone.
+    "vitest/no-disabled-tests": "error",
+
+    // Off because the plugin has deprecated it: Vitest passes no `done` to a test.
+    "vitest/no-done-callback": "off",
+
+    // With two `beforeEach` in one `describe`, a reader finds the first and misses that the second
+    // changes the setup again.
+    "vitest/no-duplicate-hooks": "error",
+
+    // With one `it.only` left behind, the other tests in the file no longer run, and the run still
+    // passes.
+    "vitest/no-focused-tests": "error",
+
+    // Off because `beforeEach` and `afterEach` are the ordinary way to set up and clean up.
+    "vitest/no-hooks": "off",
+
+    // When two tests in one `describe` have the same title, a failure does not say which of them
+    // it was. It is often a copy whose title was never changed.
+    "vitest/no-identical-title": "error",
+
+    // Vitest does not see a test that uses `it` or `test` from `node:test`. It is an easy mistake
+    // with automatic imports.
+    "vitest/no-import-node-test": "error",
+
+    // Off because it asks for the globals of Vitest, which are only there when the config turns
+    // them on.
+    "vitest/no-importing-vitest-globals": "off",
+
+    // An inline snapshot with `${}` in it cannot be updated: the test runner writes the text over
+    // it.
+    "vitest/no-interpolation-in-snapshots": "error",
+
+    // Off because how long a snapshot may be depends on what it shows, not on a fixed number of
+    // lines.
+    "vitest/no-large-snapshots": "off",
+
+    // A mock imported from `__mocks__` by its path is another copy than the one the code under
+    // test gets, so what you set on it has no effect.
+    "vitest/no-mocks-import": "error",
+
+    // Off because it does nothing without a list of matchers.
+    "vitest/no-restricted-matchers": "off",
+
+    // Off because it does nothing without a list of methods.
+    "vitest/no-restricted-vi-methods": "off",
+
+    // Off because it reports an `expect` in a class method that a test calls, such as
+    // `page.expectTitle()`, and no option allows that. `additionalTestBlockFunctions` only covers
+    // functions that are listed by name, such as `afterEach`.
+    "vitest/no-standalone-expect": "off",
+
+    // Off because Vitest has no `xit` or `fit`, so TypeScript already reports them.
+    "vitest/no-test-prefixes": "off",
+
+    // Off because it also reports a promise that a test returns, as in `return
+    // request(app).get('/')`. The test runner waits for it, so nothing is wrong there.
+    "vitest/no-test-return-statement": "off",
+
+    // `await expect(async () => { await save(); }).rejects` wraps a promise in a function for
+    // nothing. Give `expect` the promise itself. The rule does not see `expect(async () => { ...
+    // }).not.toThrow()`, which always passes, because an async function never throws.
+    "vitest/no-unneeded-async-expect-function": "error",
+
+    // Off because it only sets empty lines, which is what a formatter is for.
+    "vitest/padding-around-after-all-blocks": "off",
+
+    // Off because it only sets empty lines, which is what a formatter is for.
+    "vitest/padding-around-after-each-blocks": "off",
+
+    // Off because it only sets empty lines, which is what a formatter is for.
+    "vitest/padding-around-all": "off",
+
+    // Off because it only sets empty lines, which is what a formatter is for.
+    "vitest/padding-around-before-all-blocks": "off",
+
+    // Off because it only sets empty lines, which is what a formatter is for.
+    "vitest/padding-around-before-each-blocks": "off",
+
+    // Off because it only sets empty lines, which is what a formatter is for.
+    "vitest/padding-around-describe-blocks": "off",
+
+    // Off because it only sets empty lines, which is what a formatter is for.
+    "vitest/padding-around-expect-groups": "off",
+
+    // Off because it only sets empty lines, which is what a formatter is for.
+    "vitest/padding-around-test-blocks": "off",
+
+    // `toHaveBeenCalledOnce` and `toHaveBeenCalledWith` say in two checks what
+    // `toHaveBeenCalledExactlyOnceWith` says in one.
+    "vitest/prefer-called-exactly-once-with": "error",
+
+    // Off because `toHaveBeenCalledTimes(1)` and `toHaveBeenCalledOnce()` check the same.
+    "vitest/prefer-called-once": "off",
+
+    // Off because `toHaveBeenCalledOnce()` and `toHaveBeenCalledTimes(1)` check the same.
+    "vitest/prefer-called-times": "off",
+
+    // Off because often it only matters that a function was called, such as a callback without
+    // arguments.
+    "vitest/prefer-called-with": "off",
+
+    // Off because it does not read types. `toBeGreaterThan` only takes numbers, so for `expect(end
+    // > start).toBe(true)` with two dates or strings, its fix makes the test fail.
+    "vitest/prefer-comparison-matcher": "off",
+
+    // Off because the title then changes with the name of the function, and with it the names of
+    // the snapshots.
+    "vitest/prefer-describe-function-title": "off",
+
+    // Off because a `for` loop around a test runs the same tests and keeps the types of the
+    // values.
+    "vitest/prefer-each": "off",
+
+    // When `expect(status === 'paid').toBe(true)` fails, it says "expected false to be true".
+    // `expect(status).toBe('paid')` says what the status was.
+    "vitest/prefer-equality-matcher": "error",
+
+    // Off because it asks for `expect.assertions(2)` in every test, a number to change with every
+    // check. no-conditional-expect and valid-expect report the checks that may not run.
+    "vitest/prefer-expect-assertions": "off",
+
+    // Off because `expect(await load()).toBe(1)` and `await expect(load()).resolves.toBe(1)` check
+    // the same.
+    "vitest/prefer-expect-resolves": "off",
+
+    // Off because `expect(typeof id).toBe('string')` already says what the type was when it fails.
+    "vitest/prefer-expect-type-of": "off",
+
+    // Off because the test runner decides when a hook runs, not its place in the file.
+    "vitest/prefer-hooks-in-order": "off",
+
+    // Off because an `afterAll` that cleans up reads well at the end, and runs at the same time
+    // wherever it is.
+    "vitest/prefer-hooks-on-top": "off",
+
+    // With `vi.mock(import('./mail.js'))`, TypeScript checks the path and what the mock returns.
+    // With a string, a file that was moved is no longer mocked, and nothing says so.
+    "vitest/prefer-import-in-mock": "error",
+
+    // Off because a project that turns the globals of Vitest on does not need the import, and
+    // TypeScript reports it when one is missing.
+    "vitest/prefer-importing-vitest-globals": "off",
+
+    // Off because a title that starts with a capital letter reads just as well, and often starts
+    // with a name such as `GET`.
+    "vitest/prefer-lowercase-title": "off",
+
+    // Off because `mockResolvedValue(createId())` runs `createId` once, and `mockImplementation(()
+    // => Promise.resolve(createId()))` runs it for every call.
+    "vitest/prefer-mock-promise-shorthand": "off",
+
+    // Off because `mockReturnValue(createUser())` gives the same object for every call, and
+    // `mockImplementation(() => createUser())` a new one each time.
+    "vitest/prefer-mock-return-shorthand": "off",
+
+    // Off because a failure shows the line of the snapshot, so a name for each is only needed when
+    // you read the snapshot file by itself.
+    "vitest/prefer-snapshot-hint": "off",
+
+    // Off because `spyOn` throws when the property is not there yet, such as `URL.createObjectURL`
+    // in jsdom, where assigning a mock is right.
+    "vitest/prefer-spy-on": "off",
+
+    // Off because `expect(screen.getByText('Saved')).toBeTruthy()` checks that something is there,
+    // and `toBe(true)` would be wrong.
+    "vitest/prefer-strict-boolean-matchers": "off",
+
+    // Off because `toEqual` leaves out properties that are `undefined`, and most tests do not care
+    // about these. Use `toStrictEqual` where they matter.
+    "vitest/prefer-strict-equal": "off",
+
+    // Off because for a string or a number, `toEqual` and `toBe` check the same, and a failure
+    // says the same.
+    "vitest/prefer-to-be": "off",
+
+    // Off because `toBeFalsy` also passes for `0`, `''` and `undefined`, so `toBe(false)` checks
+    // more.
+    "vitest/prefer-to-be-falsy": "off",
+
+    // Off because `toBeObject()` is only a shorter way to write `toBeTypeOf('object')`.
+    "vitest/prefer-to-be-object": "off",
+
+    // Off because `toBeTruthy` also passes for `1` and `'false'`, so `toBe(true)` checks more.
+    "vitest/prefer-to-be-truthy": "off",
+
+    // When `expect(roles.includes('admin')).toBe(true)` fails, it says "expected false to be
+    // true". `expect(roles).toContain('admin')` shows the list.
+    "vitest/prefer-to-contain": "error",
+
+    // When `expect(send.mock.calls).toHaveLength(2)` fails, it talks about an array.
+    // `expect(send).toHaveBeenCalledTimes(2)` says how often the function was called.
+    "vitest/prefer-to-have-been-called-times": "error",
+
+    // When `expect(users.length).toBe(2)` fails, it only shows two numbers.
+    // `expect(users).toHaveLength(2)` also shows what is in the list.
+    "vitest/prefer-to-have-length": "error",
+
+    // Off because expect-expect and no-disabled-tests already report an empty test.
+    "vitest/prefer-todo": "off",
+
+    // `sendMail as Mock` drops the types of the function, so a mock can return anything.
+    // `vi.mocked(sendMail)` keeps them.
+    "vitest/prefer-vi-mocked": "error",
+
+    // `expect.poll` gives a promise. Without `await` the test ends before it has checked anything.
+    "vitest/require-awaited-expect-poll": "error",
+
+    // Off because it reports every call outside a hook, such as one that creates the app that all
+    // the tests share.
+    "vitest/require-hook": "off",
+
+    // When tests run at the same time, the global `expect` does not know which of them a snapshot
+    // belongs to. Use the `expect` that the test function is given.
+    "vitest/require-local-test-context-for-concurrent-snapshots": "error",
+
+    // Off because it reports every `vi.fn()` without a type, also where the test only asks whether
+    // it was called.
+    "vitest/require-mock-type-parameters": "off",
+
+    // Off because Vitest already stops a test after five seconds, and the config can change that
+    // for all of them.
+    "vitest/require-test-timeout": "off",
+
+    // Off because often a test only asks whether bad input is refused, as in `expect(() =>
+    // parse('')).toThrow()`. A message then only ties the test to its words.
+    "vitest/require-to-throw-message": "off",
+
+    // Off because a small test file does not need a `describe` around its tests.
+    "vitest/require-top-level-describe": "off",
+
+    // Off because it checks nothing when the plugin cannot find
+    // `@typescript-eslint/eslint-plugin`, and says nothing about it.
+    // `@typescript-eslint/unbound-method` is off in test files instead.
+    "vitest/unbound-method": "off",
+
+    // Off because Vitest gives the function of `describe` a `test` to use, and the rule reports
+    // that parameter. TypeScript already reports one that is wrong.
+    "vitest/valid-describe-callback": "off",
+
+    // `expect(isPaid(order))` without a matcher checks nothing, and a `rejects` or `resolves` that
+    // is not awaited fails after the test has passed. A message as the second argument is allowed.
+    "vitest/valid-expect": ["error", { "maxArgs": 2 }],
+
+    // An `expect` in a `.then` or `.catch` that is neither awaited nor returned runs after the
+    // test has passed, or never.
+    "vitest/valid-expect-in-promise": "error",
+
+    // An empty title leaves a failure without a name. A title does not have to be a string
+    // literal: it may come from a variable, and `describe` takes a function or a class.
+    "vitest/valid-title": ["error", { "allowArguments": true, "ignoreTypeOfDescribeName": true }],
+
+    // Off because `it.todo` is a note about a test that is still to be written, and the report
+    // counts it.
+    "vitest/warn-todo": "off",
+
     // `"red" === color` reads backwards. That order was meant to prevent one mistake, typing `=`
     // instead of `===`, and no-cond-assign already reports it.
     "yoda": "error"
@@ -3435,7 +3473,7 @@ export const plugins = {
   'promise': eslintPluginPromise,
   'unicorn': eslintPluginUnicorn,
   'n': eslintPluginN,
-  'jest': eslintPluginJest,
+  'vitest': eslintPlugin,
 };
 
 export default [
@@ -3470,15 +3508,6 @@ export default [
     "files": ["**/*.{spec,test}.*", "**/__tests__/**"],
     "rules": {
       "@typescript-eslint/unbound-method": "off"
-    }
-  },
-  {
-    // These rules read types, and ESLint stops at a file that has none.
-    "files": ["**/*.{cjs,js,jsx,mjs}", "eslint.config.*", "**/*.md/**"],
-    "rules": {
-      "jest/no-error-equal": "off",
-
-      "jest/valid-expect-with-promise": "off"
     }
   },
   {

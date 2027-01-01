@@ -13,7 +13,7 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# Coverage (from Jest)
+# Coverage (from Vitest)
 coverage/
 
 # JUnit Reports (used mainly in CircleCI)

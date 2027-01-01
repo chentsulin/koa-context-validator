@@ -1,7 +1,3 @@
-# pnpm runs the install script of a dependency only when it is allowed here. `@parcel/watcher`
-# comes with Jest and works without its install script.
-allowBuilds:
-  '@parcel/watcher': false
 minimumReleaseAgeExclude:
-  - '@refined-typescript/presets@0.26.0'
-  - refined-typescript@0.26.0
+  - '@refined-typescript/presets@0.26.1'
+  - refined-typescript@0.26.1
