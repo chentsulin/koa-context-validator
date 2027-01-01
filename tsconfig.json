@@ -1,4 +1,5 @@
 {
+  "extends": "./tsconfig.refined.json",
   "compilerOptions": {
     "target": "es2023",
     "module": "nodenext",

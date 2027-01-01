@@ -1,0 +1,21 @@
+{
+  "src/__tests__/index.spec.ts": {
+    "import-x/no-named-as-default": {
+      "count": 1
+    },
+    "unicorn/no-for-each": {
+      "count": 1
+    }
+  },
+  "src/index.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-type-assertion": {
+      "count": 1
+    },
+    "max-statements": {
+      "count": 1
+    }
+  }
+}

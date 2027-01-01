@@ -1,0 +1,131 @@
+{
+  "compilerOptions": {
+    // Code that can never run is an error. By default your editor only greys it out. It usually
+    // means the logic is wrong, for example a `return` that comes too early.
+    "allowUnreachableCode": false,
+
+    // A label that nothing uses is an error. By default your editor only greys it out. Labels are
+    // rare, so when one shows up it is usually an object you meant to return, written as a block by
+    // mistake: `() => { a: 1 }`.
+    "allowUnusedLabels": false,
+
+    // Bans the TypeScript syntax that turns into real code when compiled, such as enums,
+    // namespaces, constructor parameter properties and `import x = require()`. (TS 5.8+)
+    // Everything else is JavaScript with types on top, so a tool can run your code by deleting the
+    // types. Node's built-in TypeScript support works that way and needs this.
+    "erasableSyntaxOnly": true,
+
+    // A missing property and a property set to `undefined` are different things. With this on, `{
+    // a?: string }` no longer accepts `{ a: undefined }`. Without it, an explicit `undefined` slips
+    // through and then overwrites a default when you spread the object, or shows up in `in` and
+    // `Object.keys`.
+    "exactOptionalPropertyTypes": true,
+
+    // Makes sure every file can be compiled on its own. esbuild, swc and Babel compile one file at
+    // a time and cannot see types from other files. This option rejects the code they would get
+    // wrong, such as re-exporting a type without `type` or using a `const enum` from another file.
+    // `verbatimModuleSyntax` reports the same errors, so this option adds none of its own here. It
+    // stays on because Next.js requires it and writes it into `tsconfig.json` when it is missing.
+    "isolatedModules": true,
+
+    // Gives the types of the language up to ES2024, with the iterator helpers and `Set` methods of
+    // ES2025: what Node 22 supports, and none of the browser's. Without it they follow `target`
+    // and include the DOM, so `document` in code run by Node passes type checking and then fails
+    // when it runs.
+    "lib": ["es2024", "es2025.collection", "es2025.iterator"],
+
+    // Resolves imports for code that runs as it is written, with no bundler: in Node, or in a
+    // browser that loads ES modules. A relative import needs its file extension, because neither
+    // adds one. For Node it also respects `exports` in package.json and decides per file whether
+    // it is ESM or CommonJS. The older setting ignores `exports`, so an import of a file the
+    // package never made public passes type checking and then fails when the code runs.
+    "module": "nodenext",
+
+    // Treats every file as a module, even one with no `import` or `export`. By default such a file
+    // is a global script: its top-level variables are shared with every other script, and two files
+    // that use the same name clash.
+    "moduleDetection": "force",
+
+    // A `case` with code in it must end with `break` or `return`. Otherwise it runs straight into
+    // the next `case`. A forgotten `break` is a common bug and hard to spot when reading.
+    "noFallthroughCasesInSwitch": true,
+
+    // A parameter or variable whose type TypeScript cannot work out is an error. Without it,
+    // `function total(items)` compiles with `items` as `any`, and every mistake made with it goes
+    // unreported.
+    "noImplicitAny": true,
+
+    // A method that overrides one from the base class must say `override`. If the base method is
+    // later renamed or removed, the subclass stops compiling, where it would otherwise keep a
+    // method that nothing calls. It also stops you from overriding a method by accident because you
+    // happened to pick the same name.
+    "noImplicitOverride": true,
+
+    // Every path through a function must end in a `return`. This catches the branch where you
+    // forgot one, which would otherwise return `undefined` without telling you.
+    "noImplicitReturns": true,
+
+    // Using `this` where its type is not known is an error. It usually happens in a `function`
+    // inside a method, where `this` is no longer the object you meant and reading from it crashes.
+    "noImplicitThis": true,
+
+    // With this on, a property that comes from an index signature must be written `env["HOME"]`,
+    // not `env.HOME`. It is off because that is a lot of rewriting for very little:
+    // `noUncheckedIndexedAccess` already adds `undefined` to the type of both spellings, so a key
+    // that is missing or misspelled is an error as soon as you use it unchecked. The only thing
+    // this option adds is a report where `undefined` is accepted too, as in `settings.retires ??
+    // 3`, and writing brackets there keeps the typo. Declare the property in the type instead,
+    // which does catch it. With this off, typescript/dot-notation keeps one spelling everywhere,
+    // `env.HOME`.
+    "noPropertyAccessFromIndexSignature": false,
+
+    // Reading by index, as in `arr[i]` or `record[key]`, gives a type that includes `undefined`. By
+    // default TypeScript assumes the element is always there, so `arr[99].foo` compiles and then
+    // crashes. With this on, you have to check the value before you use it.
+    "noUncheckedIndexedAccess": true,
+
+    // An import that is only there for its side effects, such as `import "./polyfill"`, must point
+    // to a real file. (TS 5.6+) By default TypeScript ignores one it cannot find, so a typo in the
+    // path compiles and the code you meant to load never runs.
+    "noUncheckedSideEffectImports": true,
+
+    // Turns on the whole set of strict checks, also those that later TypeScript versions add. Most
+    // of them are set by name here as well, because a config you extend can turn one of them off,
+    // and `strict` alone does not turn it back on. `@electron-toolkit/tsconfig`, for example, sets
+    // `noImplicitAny` to `false`.
+    "strict": true,
+
+    // The arguments given to `bind`, `call` and `apply` are checked against the function. Without
+    // it, all three accept anything and return `any`.
+    "strictBindCallApply": true,
+
+    // The iterator of an array, `Map` or `Set` gives `undefined` once it has run out, and its type
+    // says so. (TS 5.6+) Without it, `map.keys().next().value` is `any`, so nothing makes you handle
+    // the empty map.
+    "strictBuiltinIteratorReturn": true,
+
+    // A function that only handles some of the values it may be given is not accepted. Without it, a
+    // callback that takes a `Dog` can be passed where any `Animal` may arrive, and crashes on a cat.
+    "strictFunctionTypes": true,
+
+    // `null` and `undefined` are types of their own, so a value that may be missing must be checked
+    // before it is used. Without it, every type accepts both, and `users.find(isAdmin).name`
+    // compiles and then crashes when nobody matches.
+    "strictNullChecks": true,
+
+    // Loads the type definitions for Node, and nothing else. Without them `node:fs` and `process`
+    // are not found. It also means a `@types` package that some dependency pulled in cannot add
+    // global types to all your files.
+    "types": ["node"],
+
+    // The value in `catch (error)` is `unknown`, because code can throw anything, a string included.
+    // Without it, it is `any`, and `error.message` compiles and is `undefined` for a value that is
+    // not an `Error`.
+    "useUnknownInCatchVariables": true,
+
+    // Off because a TypeScript file in a CommonJS package is compiled to `require`, and this option
+    // then refuses every `import` and `export` in it, except those of types. The lint rule for type
+    // imports still asks for `type` on an import that is only a type.
+    "verbatimModuleSyntax": false
+  }
+}
