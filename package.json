@@ -36,6 +36,7 @@
     "@types/jest": "^30.0.0",
     "@types/koa": "^3.0.6",
     "@types/koa-bodyparser": "^4.3.13",
+    "@types/koa-compose": "^3.2.9",
     "@types/koa-mount": "^4.0.5",
     "@types/node": "^22",
     "@types/supertest": "^7.2.1",
