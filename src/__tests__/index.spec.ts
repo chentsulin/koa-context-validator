@@ -1,6 +1,6 @@
 import request from 'supertest';
 import Koa from 'koa';
-import Router from '@koa/router';
+import { Router } from '@koa/router';
 import bodyParser from 'koa-bodyparser';
 import mount from 'koa-mount';
 import compose from 'koa-compose';
@@ -12,9 +12,9 @@ const setup = <StateT = Koa.DefaultState, ContextT = Koa.DefaultContext>(
 ) => {
   const app = new Koa<StateT, ContextT>();
 
-  middleware.forEach((mw) => {
+  for (const mw of middleware) {
     app.use(mw);
-  });
+  }
 
   return app;
 };
@@ -454,3 +454,48 @@ describe('more than one validator', () => {
     expect(params).toEqual({ id: 1 });
   });
 });
+
+it('should skip a key whose schema is undefined', async () => {
+  let query;
+
+  const schema = Object.fromEntries([['query', undefined]]);
+
+  const app = setup([
+    validator(schema),
+    (ctx) => {
+      query = ctx.request.query;
+    },
+  ]);
+
+  await request(app.callback()).get('/').query({ username: 'Peter' });
+
+  expect(query).toEqual({ username: 'Peter' });
+});
+
+it.each([
+  ['query', 'headers'],
+  ['headers', 'query'],
+] as const)(
+  'should report the first invalid key when no validation is asynchronous, %s before %s',
+  async (first, second) => {
+    let error;
+
+    const app = setup([
+      async (_, next) => {
+        try {
+          await next();
+        } catch (err) {
+          error = err;
+        }
+      },
+      validator({
+        [first]: Joi.object({ one: Joi.required() }).unknown(),
+        [second]: Joi.object({ two: Joi.required() }).unknown(),
+      }),
+    ]);
+
+    await request(app.callback()).get('/');
+
+    expect(error).toHaveProperty('message', '"one" is required');
+  },
+);
