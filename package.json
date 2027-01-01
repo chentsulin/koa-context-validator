@@ -10,18 +10,18 @@
     "lib"
   ],
   "scripts": {
-    "build": "npm run clean && tsc -p tsconfig.build.json",
+    "build": "pnpm run clean && tsc -p tsconfig.build.json",
     "check": "tsc --noEmit",
     "clean": "rimraf lib",
     "lint": "eslint .",
     "prepare": "husky",
     "prettier": "prettier --write --list-different .",
     "prettier:check": "prettier --check .",
-    "prepublishOnly": "npm run clean && npm test && npm run build",
-    "test": "npm run lint && npm run testonly",
+    "prepublishOnly": "pnpm run clean && pnpm test && pnpm run build",
+    "test": "pnpm run lint && pnpm run testonly",
     "testonly": "jest",
     "testonly:cov": "jest --coverage",
-    "preversion": "npm test"
+    "preversion": "pnpm test"
   },
   "types": "lib/index.d.ts",
   "peerDependencies": {
@@ -68,5 +68,6 @@
   ],
   "engines": {
     "node": ">=22"
-  }
+  },
+  "packageManager": "pnpm@12.31.0"
 }
